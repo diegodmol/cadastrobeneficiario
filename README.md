@@ -44,7 +44,7 @@ API REST desenvolvida com Spring Boot para gerenciamento de beneficiários e seu
   ]
 }
 
-Resposta Esperada:
+### Resposta Esperada:
 
 {
   "id": 1,
@@ -55,7 +55,7 @@ Resposta Esperada:
 }
 
 
-🛠️ Tecnologias Utilizadas
+🛠️ ### Tecnologias Utilizadas
 Java 17+
 Spring Boot
 Spring Web
@@ -72,3 +72,4 @@ cd beneficiario-api
 
 # Executar com Maven
 ./mvnw spring-boot:run
+
