@@ -1,6 +1,6 @@
 # 📋 Beneficiário API
 
-API REST desenvolvida com Spring Boot para gerenciamento de beneficiários e seus documentos. Permite operações de cadastro, consulta, atualização e exclusão de beneficiários, além da listagem de documentos vinculados.
+API REST desenvolvida com Spring Boot para gerenciamento de beneficiários e seus documentos.
 
 ---
 
@@ -8,10 +8,28 @@ API REST desenvolvida com Spring Boot para gerenciamento de beneficiários e seu
 
 ### 🔹 Beneficiário
 
-#### `POST /beneficiario`
-Cadastra um novo beneficiário.
+- **`POST /beneficiario`**  
+  Cadastra um novo beneficiário com seus documentos.
 
-**Request Body:**
+- **`GET /beneficiario?id={id}`**  
+  Retorna os dados de um beneficiário específico.
+
+- **`PUT /beneficiario?id={id}`**  
+  Atualiza os dados de um beneficiário existente.
+
+- **`DELETE /beneficiario?id={id}`**  
+  Remove um beneficiário pelo ID.
+
+### 🔹 Documento
+
+- **`GET /documento?id={beneficiarioId}`**  
+  Lista todos os documentos vinculados ao beneficiário informado.
+
+---
+
+## 📦 Exemplo de Requisição
+
+### Criar Beneficiário
 ```json
 {
   "nome": "João Silva",
@@ -25,3 +43,32 @@ Cadastra um novo beneficiário.
     }
   ]
 }
+
+Resposta Esperada:
+
+{
+  "id": 1,
+  "nome": "João Silva",
+  "telefone": "11999999999",
+  "dataNascimento": "1990-05-20",
+  "documentosBeneficiario": [...]
+}
+
+
+🛠️ Tecnologias Utilizadas
+Java 17+
+Spring Boot
+Spring Web
+Spring Data JPA
+Lombok
+Maven
+PostgreSQL
+
+# Clonar o repositório
+git clone https://github.com/seu-usuario/beneficiario-api.git
+
+# Acessar o diretório
+cd beneficiario-api
+
+# Executar com Maven
+./mvnw spring-boot:run
